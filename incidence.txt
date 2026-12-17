@@ -1,0 +1,10 @@
+none 0
+37 4
+41 0
+43 1
+37 41 52
+37 43 90
+41 43 32
+37 41 43 902
+All 1081 rows agree. All 33 lists passing 37 fail at 43.
+The shifted 3-cube, both cutoff witnesses, and the upper example pass.

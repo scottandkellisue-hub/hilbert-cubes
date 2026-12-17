@@ -12,22 +12,36 @@ Scott Hicks initiated the investigation and asked for a different method of chec
 
 The linked preprint gives the main bound on page 2, the insertion procedure on page 4 and the full prime-incidence table on page 6. All code, data and search logs needed for the computations are here. The two implementations use different algorithms and were developed as part of the same investigation.
 
-## Start here
+## Download and reproduce
 
-Download the repository as a ZIP file and extract it, or clone the repository. In a terminal opened at the top level of the extracted directory, run these commands with Python 3.10 or later.
+**[Download the complete 353-file research archive](https://github.com/scottandkellisue-hub/hilbert-cubes/raw/refs/heads/main/Hilbert_Cubes_Code_and_Data.zip)** (302 KiB). This is the input for reproducing the paper. It contains the full source tree, input data, output lists, raw logs, tests, and replay instructions. Its SHA-256 digest is `e8b0a6ae1b84a5c2511fd63da5dfdc7a516cf6e5c0d680b47141142ba9de9cee`.
+
+For a quick inspection on GitHub, the files below are exact copies from the archive. The scripts expect the original folder layout. **Extract [Hilbert_Cubes_Code_and_Data.zip](./Hilbert_Cubes_Code_and_Data.zip) before running any checks**, even if you cloned this repository.
+
+| Question | Files to inspect |
+| --- | --- |
+| How were the eight axes searched? | [Increasing axes](./cube_bound.cpp) and [seven multiples of six plus one insertion](./core31.cpp) |
+| What happened at the last three primes? | [1,081 candidate lists](./survivors.csv), [joint counts](./incidence.txt), [last witness](./last_witness.csv) |
+| What are the minima at each cutoff? | [Dimension eight](./minima.csv) and [dimensions one through seven](./dimensions_1_to_7.csv) |
+| Where are the run counts? | [Initial search transcript](./search.txt), [run totals](./runs.csv), [37 parts](./shards.csv) and [17 parts at cutoff 29](./shards_29.csv) |
+| How are the results checked? | [Saved outputs](./verify.py), [prime incidence](./check_incidence.py), [smaller dimensions](./small_dimensions.py) and [replay script](./replay.sh) |
+
+With Python 3.10 or later, open a terminal in the directory containing the research archive. The first two commands extract it and enter its working directory. Use that directory for all remaining commands and relative paths in this README. The outer checksum file covers the download and preview copies. The one inside the archive covers the original research tree.
 
 ~~~bash
+python3 -m zipfile -e Hilbert_Cubes_Code_and_Data.zip .
+cd hilbert-cubes
 python3 verify.py
 python3 check_incidence.py
 ~~~
 
-The first program checks saved results. The second program tests all 1,081 saved lists in two different ways. Its output should show 33 lists surviving the test at 37 and all 33 failing at 43. Either program stops with an error on a discrepancy. Leave Python assertions enabled. Neither command repeats the exhaustive searches. To recompute a sample, use the Linux setup in the full reproduction section and run `bash replay.sh sample`.
+The verify.py program checks saved results. The check_incidence.py program tests all 1,081 saved lists in two different ways. Its output should show 33 lists surviving the test at 37 and all 33 failing at 43. Either program stops with an error on a discrepancy. Leave Python assertions enabled. Neither command repeats the exhaustive searches. To recompute a sample, use the Linux setup in the full reproduction section and run `bash replay.sh sample`.
 
 The two full search entry points are `original/cube_bound.cpp` (axes in increasing order) and `source/core31.cpp` (seven multiples of six and a final insertion). The first run recorded its final counts in `original/search.txt`. The second saved 37 disjoint parts in `logs/v32/`. A zero-byte `.axes` file records a completed part with no solutions. Its associated counters and log are necessary. Preserve these files when unpacking the archive.
 
 ## What was checked for this edition
 
-The original records include the two exhaustive runs through diameter 32,000. The source code and records for those runs are unchanged. SHA256SUMS covers the files in this code release. It excludes itself. The December 16 release checks included the saved-result validators and the sample, joint and checks modes of the replay script. The entire long search was not repeated for the editorial revision.
+The original records include the two exhaustive runs through diameter 32,000. The source code and records for those runs are unchanged. Each SHA256SUMS file excludes itself. The December 16 release checks included the saved-result validators and the sample, joint and checks modes of the replay script. The entire long search was not repeated for the editorial revision.
 
 The additional check in check_incidence.py recomputes every represented residue from every one of the 1,081 saved axis lists. One path uses cyclic shifts on the 37 raw output files. The other uses ordinary subsets from the CSV. The two lists of results agree for every axis set. All 33 sets passing 37 fail at 43. This does not by itself establish that all possible sets were saved. The enumeration in Section 2 addresses completeness. Refer to logs/incidence.txt for the counts in Table 3.
 

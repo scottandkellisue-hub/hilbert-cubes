@@ -1,0 +1,25 @@
+Tue Dec 15 14:08:10 UTC 2026
+jobs 1268444 / 1268444 at bound 32000 dim 8 threads 8
+63422 done 114.387s. Expected 2287.74s total.
+126844 done 236.387s. Expected 2363.88s total.
+190266 done 371.607s. Expected 2477.39s total.
+253688 done 510.707s. Expected 2553.55s total.
+317110 done 654.783s. Expected 2619.14s total.
+380532 done 792.599s. Expected 2642.01s total.
+443954 done 929.618s. Expected 2656.06s total.
+507376 done 1070.47s. Expected 2676.18s total.
+570798 done 1210.13s. Expected 2689.19s total.
+634220 done 1349.41s. Expected 2698.83s total.
+697642 done 1527.11s. Expected 2776.57s total.
+761064 done 1673.44s. Expected 2789.08s total.
+824486 done 1810.9s. Expected 2786.01s total.
+887908 done 1938.8s. Expected 2769.72s total.
+951330 done 2082.98s. Expected 2777.32s total.
+1014752 done 2229.89s. Expected 2787.37s total.
+1078174 done 2385.22s. Expected 2806.15s total.
+1141596 done 2547.81s. Expected 2830.91s total.
+1205018 done 2683.02s. Expected 2824.24s total.
+1268440 done 2810.43s. Expected 2810.43s total.
+  1: 0/0  2: 1268444/0  3: 276904838/276904838  4: 17743720937/17743720937  5: 133171695343/143084263106  6: 23387746007/113580249317  7: 4119933/48277204196  8: 0/10073220
+Time 2811.65 seconds
+Tue Dec 15 14:55:02 UTC 2026
